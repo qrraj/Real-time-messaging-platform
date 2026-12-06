@@ -25,7 +25,7 @@ export const connectRabbitMQ = async () => {
   }
 };
 
-export const publishTOQueue = async (queueName: string, message: any) => {
+export const publishToQueue = async (queueName: string, message: any) => {
   if (!channel) {
     console.log("RabbitMQ channel is not established");
     return;
