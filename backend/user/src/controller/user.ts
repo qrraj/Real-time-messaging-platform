@@ -1,6 +1,8 @@
 import TryCatch from "../config/trycatch.js";
 import { redisClient } from "../config/redis.js";
 import { publishToQueue } from "../config/rabbitmq.js";
+import { User } from "../model/User.js";
+import { generateWebToken } from "../config/generateToken.js";
 
 export const loginUser = TryCatch(async (req, res) => {
   const { email } = req.body;
@@ -35,4 +37,20 @@ export const verifyUser = TryCatch(async (req, res) => {
   if (!email || !enteredotp) {
     return res.json(400).json({ message: "otp and email are required" });
   }
+  const otpkey = `otp:${email}`;
+  const storedotp = await redisClient.get(otpkey);
+  if (!storedotp || storedotp !== enteredotp) {
+    return res.status(400).json({ message: "Invalid or expired Otp" });
+  }
+  await redisClient.del(otpkey);
+
+  let user = await User.findOne({ email });
+
+  if (!user) {
+    const name = email.slice(0, 8);
+    user = await User.create({ name, email });
+  }
+  const token = generateWebToken(user);
+
+  res.json({ message: "User Verified", user, token });
 });
