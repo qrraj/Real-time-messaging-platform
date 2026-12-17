@@ -24,6 +24,7 @@ interface ChatSidebarPorps {
   setSelectedUser: (userId: string | null) => void;
   handlelogout: () => void;
   createChat: (user: User) => void;
+  onlineUsers: string[];
 }
 const ChatSidebar = ({
   sidebar,
@@ -37,6 +38,7 @@ const ChatSidebar = ({
   handlelogout,
   chats,
   createChat,
+  onlineUsers,
 }: ChatSidebarPorps) => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   return (
@@ -122,11 +124,19 @@ const ChatSidebar = ({
                     <div className="flex items-center gap-3 my-2">
                       <div className="relative">
                         <UserCircle className="w-6 h-6 text-gray-300" />
+                        {onlineUsers.includes(u._id) && (
+                          <span
+                            className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full
+                          bg-green-500 border-2 border-gray-900"
+                          />
+                        )}
                       </div>
                       {/* show notification of being online */}
                       <div className="flex-1 min-w-0">
                         <span className="font-medium text-white">{u.name}</span>
-                        <div className="text-xs text-gray-400 mt-0.5"></div>
+                        <div className="text-xs text-gray-400 mt-0.5">
+                          {onlineUsers.includes(u._id) ? "online" : "offline"}
+                        </div>
                         {/* to show text */}
                       </div>
                     </div>
@@ -139,7 +149,6 @@ const ChatSidebar = ({
             {chats.map((chat) => {
               const latestMessage = chat.chat.latestMessage;
               const isSelected = selectedUser === chat.chat._id;
-              console.log(selectedUser);
               const isSentByMe = latestMessage?.sender === loggedInUser?._id;
               const unseenCount = chat.chat.unseenCount || 0;
               return (
@@ -164,6 +173,12 @@ const ChatSidebar = ({
                       >
                         <UserCircle className="w-7 h-7 text-gray-300" />
                       </div>
+                      {onlineUsers.includes(chat.user._id) && (
+                        <span
+                          className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full
+                          bg-green-500 border-2 border-gray-900"
+                        />
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
