@@ -1,7 +1,24 @@
 import type { NextConfig } from "next";
 
+
+const userService = process.env.USER_SERVICE_INTERNAL_URL;
+const chatService = process.env.CHAT_SERVICE_INTERNAL_URL;
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  /* config options here */ 
+  output:"standalone",   
+  async rewrites(){
+    return [
+      {
+        source:"/chat/:path*",
+        destination:`${chatService}/:path*`
+      },
+      {  
+        source:"/user/:path*",
+        destination:`${userService}/:path*`
+      }
+    ]
+  },
   experimental: {
     agentFeedback: true,
   },

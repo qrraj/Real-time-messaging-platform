@@ -1,7 +1,7 @@
 "use client";
 
-export const user_service = "http://localhost:5000";
-export const chat_service = "http://localhost:5002";
+export const user_service = "/user";
+export const chat_service = "/chat";
 import toast, { Toaster } from "react-hot-toast";
 import Cookie from "js-cookie";
 

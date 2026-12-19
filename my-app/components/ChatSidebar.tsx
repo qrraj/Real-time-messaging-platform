@@ -165,7 +165,7 @@ const ChatSidebar = ({
                     : "border border-gray-500 hover:border-gray-600"
                 }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 min-w-0 overflow-hidden">
                     <div className="relative">
                       <div
                         className="w-12 h-12 rounded-full flex bg-gray-700 
@@ -212,7 +212,7 @@ const ChatSidebar = ({
                           )}
                         </div>
                       )}
-                      <span className="text-sm truncate flex-1 text-gray-400">
+                      <span className="block text-sm truncate flex-1 min-w-0 text-gray-400">
                         {latestMessage.text}
                       </span>
                     </div>

@@ -5,10 +5,21 @@ import { startSendOtpConsumer } from "./consumer.js";
 dotenv.config();
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = Number(process.env.PORT ?? 3000);
 
-startSendOtpConsumer();
-
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+app.get("/health", (req, res) => {
+  res.status(200).json({ message: "mail service working fine" });
 });
+
+async function start(): Promise<void> {
+  try {
+    await startSendOtpConsumer();
+    app.listen(port, "0.0.0.0", () => {
+      console.log(`Server is running on port ${port}`);
+    });
+  } catch (err) {
+    console.log("mail service not working fine:", err);
+  }
+}
+
+start();

@@ -10,6 +10,8 @@ import {
 } from "react";
 import { chat_service, useAppData } from "./AppContext";
 
+export const chat_socket_url = process.env.NEXT_PUBLIC_CHAT_SOCKET_URL || "http://localhost:5002";
+
 interface SocketContextType {
   socket: Socket | null;
   onlineUsers: string[];
@@ -31,7 +33,7 @@ export const SocketProvider: React.FC<ProviderProps> = ({ children }) => {
 
   useEffect(() => {
     if (!user?._id) return;
-    const newSocket = io(chat_service, {
+    const newSocket = io(chat_socket_url, {
       query: {
         userId: user._id,
       },
