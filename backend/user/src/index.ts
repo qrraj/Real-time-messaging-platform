@@ -13,7 +13,7 @@ const PORT = Number(process.env.PORT ?? 5000);
 app.use(express.json());
 app.use(cors());
 app.get("/health", (req, res) => {
-  res.status(200).json({ message: "working fine" });
+  res.status(200).json({ status: "ok", message: "user working fine" });
 });
 
 app.use("/api/v1", userRoutes);

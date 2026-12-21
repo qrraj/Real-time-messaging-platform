@@ -10,7 +10,7 @@ import {
 } from "react";
 import { chat_service, useAppData } from "./AppContext";
 
-export const chat_socket_url = process.env.NEXT_PUBLIC_CHAT_SOCKET_URL || "http://localhost:5002";
+export const chat_socket_url = "http://localhost:80";
 
 interface SocketContextType {
   socket: Socket | null;

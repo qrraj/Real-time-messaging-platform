@@ -1,7 +1,7 @@
 "use client";
 
-export const user_service = "/user";
-export const chat_service = "/chat";
+export const user_service = "/user-service";
+export const chat_service = "/chat-service";
 import toast, { Toaster } from "react-hot-toast";
 import Cookie from "js-cookie";
 

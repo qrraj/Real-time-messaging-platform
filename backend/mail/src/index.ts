@@ -8,7 +8,7 @@ const app = express();
 const port = Number(process.env.PORT ?? 3000);
 
 app.get("/health", (req, res) => {
-  res.status(200).json({ message: "mail service working fine" });
+  res.status(200).json({ status: "ok", message: "mail service working fine" });
 });
 
 async function start(): Promise<void> {

@@ -12,7 +12,7 @@ const port = Number(process.env.PORT ?? 5002);
 app.use(express.json());
 app.use(cors());
 app.get("/health", (req, res) => {
-  res.status(200).json({ message: "working fine" });
+  res.status(200).json({ status: "ok", message: "chat working fine" });
 });
 
 app.use("/api/v1", chatRoutes);
