@@ -59,4 +59,7 @@ jobs:
         run: npm ci
 
       - name: Build Nextjs
+        env:
+          USER_SERVICE_INTERNAL_URL: http://user-service:5000
+          CHAT_SERVICE_INTERNAL_URL: http://chat-service:5002
         run: npm run build
