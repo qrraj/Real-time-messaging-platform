@@ -1,9 +1,28 @@
 name: realtime-messaging
 
 services:
+  rabbitmq-volume-fix:
+    image: rabbitmq:3-management
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c"]
+    command: |
+      set -eu
+      mkdir -p /var/lib/rabbitmq
+      chown -R 999:999 /var/lib/rabbitmq
+      if [ -f /var/lib/rabbitmq/.erlang.cookie ]; then
+        chown 999:999 /var/lib/rabbitmq/.erlang.cookie
+        chmod 400 /var/lib/rabbitmq/.erlang.cookie
+      fi
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: "no"
+
   rabbitmq-container:
     image: rabbitmq:3-management
     restart: unless-stopped
+    depends_on:
+      rabbitmq-volume-fix:
+        condition: service_completed_successfully
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:?set RABBITMQ_USERNAME in deploy/.env}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in deploy/.env}
