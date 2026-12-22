@@ -1,0 +1,62 @@
+name: CI and CD deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-build:
+    name: Build ${{matrix.service}} service
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [user, chat, mail]
+    defaults:
+      run:
+        working-directory: backend/${{matrix.service}}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/${{matrix.service}}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: compile Typescript
+        run: npm run build
+
+  frontend-build:
+    name: Build Next.js frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: my-app
+    steps:
+      - name: check out source
+        uses: actions/checkout@v6
+
+      - name: install and setup nodejs
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: my-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Nextjs
+        run: npm run build

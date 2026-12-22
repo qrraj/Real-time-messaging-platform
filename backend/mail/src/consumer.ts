@@ -78,12 +78,15 @@ export const startSendOtpConsumer = async () => {
             console.warn("RabbitMQ connection closed; reconnecting");
           }
           reconnecting = false;
-          void connectWithRetry();
+          connectWithRetry();
         });
         reconnecting = false;
         return;
       } catch (err) {
-        console.error("Failed to connect to RabbitMQ; retrying in 5 seconds:", err);
+        console.error(
+          "Failed to connect to RabbitMQ; retrying in 5 seconds:",
+          err,
+        );
         await new Promise((resolve) => setTimeout(resolve, 5000));
       }
     }
